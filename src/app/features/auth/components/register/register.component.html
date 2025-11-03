@@ -1,0 +1,75 @@
+<div class="hero bg-base-200 min-h-screen">
+  <div class="card bg-base-100 w-full max-w-sm shrink-0 shadow-2xl">
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+      <div class="card-body">
+        <fieldset
+          class="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4"
+        >
+          <legend class="fieldset-legend">Registrar</legend>
+
+          <label class="label" for="name">Nombre</label>
+          <input
+            id="name"
+            formControlName="name"
+            type="text"
+            class="input"
+            placeholder="Name"
+          />
+
+          <label class="label" for="email">Email</label>
+          <input
+            id="email"
+            formControlName="email"
+            type="email"
+            class="input"
+            placeholder="Email"
+          />
+
+          <label class="label" for="pas">Password</label>
+          <input
+            id="pass"
+            formControlName="password"
+            type="password"
+            class="input"
+            placeholder="Password"
+          />
+
+          <label class="label" for="profile">Perfil</label>
+          <select
+            id="profile"
+            formControlName="profile_id"
+            class="select appearance-none"
+          >
+            <option disabled selected>Selecciona perfil</option>
+            @for (profile of profiles?.data; track $index) {
+            <option [value]="profile.id">{{ profile.name }}</option>
+            }
+          </select>
+
+          <label class="label" for="profile">Telefono</label>
+          <input
+            id="phone"
+            formControlName="phone"
+            type="text"
+            class="input"
+            placeholder="Telefono"
+          />
+
+          <label class="label" for="photo">Foto perfil</label>
+          <input
+            id="photo"
+            formControlName="photo"
+            (change)="onFileSelected($event)"
+            type="file"
+            class="file-input"
+            accept="image/*"
+          />
+
+          <button class="btn btn-neutral mt-4" type="submit">
+            Registrarse
+          </button>
+        </fieldset>
+      </div>
+    </form>
+  </div>
+</div>

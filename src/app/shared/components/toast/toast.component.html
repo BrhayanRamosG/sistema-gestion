@@ -1,0 +1,7 @@
+<div class="fixed top-4 right-4 z-50 flex flex-col gap-3 w-80">
+  @for (toast of toasts(); track toast.message) {
+  <div class="alert shadow-lg animate-fadeIn {{ getToastClass(toast.type) }}">
+    <span>{{ toast.message }}</span>
+  </div>
+  }
+</div>

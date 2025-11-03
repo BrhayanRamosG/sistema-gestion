@@ -1,0 +1,1 @@
+export * from './components/productos-lista/productos-lista.component'
